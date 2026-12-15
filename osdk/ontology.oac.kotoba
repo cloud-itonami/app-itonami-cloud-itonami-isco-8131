@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-8131
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.chemplantschedulingcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-8131")
+  (:iri-base "https://itonami.cloud/ns/chem-plant-scheduling-coordination#")
+
+  (class :chem-plant-scheduling-coordination/ProductionRun
+    (:extends [:kotoba/Resource])
+    (:implements [:chem-plant-scheduling-coordination/DomainGovernedArtifact])
+    (:primary-key :chem-plant-scheduling-coordination/runId)
+    (:required [:chem-plant-scheduling-coordination/runId :chem-plant-scheduling-coordination/batchCode :chem-plant-scheduling-coordination/productSku :chem-plant-scheduling-coordination/plannedQuantityKg :chem-plant-scheduling-coordination/actualQuantityKg :chem-plant-scheduling-coordination/status :chem-plant-scheduling-coordination/startedAt :chem-plant-scheduling-coordination/shiftId])
+    (:invariant "The governor must gate all actor-initiated actions; no action may proceed without a passing policy evaluation.")
+    (:meaning "governor"))
+
+  (class :chem-plant-scheduling-coordination/CrewShift
+    (:extends [:kotoba/Resource])
+    (:implements [:chem-plant-scheduling-coordination/DomainGovernedArtifact])
+    (:primary-key :chem-plant-scheduling-coordination/shiftId)
+    (:required [:chem-plant-scheduling-coordination/shiftId :chem-plant-scheduling-coordination/shiftDate :chem-plant-scheduling-coordination/shiftWindow :chem-plant-scheduling-coordination/assignedOperatorCount :chem-plant-scheduling-coordination/isStaffed :chem-plant-scheduling-coordination/supervisorId])
+    (:invariant "The actor coordinates scheduling and logistics only; it must never issue chemical-process-execution or plant-safety-clearance decisions.")
+    (:meaning "actor"))
+
+  (class :chem-plant-scheduling-coordination/SafetyConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:chem-plant-scheduling-coordination/DomainGovernedArtifact])
+    (:primary-key :chem-plant-scheduling-coordination/concernId)
+    (:required [:chem-plant-scheduling-coordination/concernId :chem-plant-scheduling-coordination/severityLevel :chem-plant-scheduling-coordination/hazardCategory :chem-plant-scheduling-coordination/reportedBy :chem-plant-scheduling-coordination/reportedAt :chem-plant-scheduling-coordination/isResolved :chem-plant-scheduling-coordination/resolvedAt :chem-plant-scheduling-coordination/runId])
+    (:invariant "All state mutations must be recorded as immutable audit ledger entries before being committed to the store.")
+    (:meaning "store"))
+
+  (class :chem-plant-scheduling-coordination/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:chem-plant-scheduling-coordination/DomainGovernedArtifact])
+    (:primary-key :chem-plant-scheduling-coordination/orderId)
+    (:required [:chem-plant-scheduling-coordination/orderId :chem-plant-scheduling-coordination/itemDescription :chem-plant-scheduling-coordination/quantity :chem-plant-scheduling-coordination/estimatedCostUsd :chem-plant-scheduling-coordination/orderStatus :chem-plant-scheduling-coordination/requestedAt :chem-plant-scheduling-coordination/fulfilledAt :chem-plant-scheduling-coordination/runId])
+    (:invariant "Advisory outputs must be non-binding recommendations; the governor retains final decision authority.")
+    (:meaning "advisor"))
+
+  (class :chem-plant-scheduling-coordination/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:chem-plant-scheduling-coordination/DomainGovernedArtifact])
+    (:primary-key :chem-plant-scheduling-coordination/policyId)
+    (:required [:chem-plant-scheduling-coordination/policyId :chem-plant-scheduling-coordination/policyName :chem-plant-scheduling-coordination/policyCategory :chem-plant-scheduling-coordination/isActive :chem-plant-scheduling-coordination/enforcedBy :chem-plant-scheduling-coordination/lastEvaluatedAt])
+    (:invariant "A safety concern with severityLevel 'critical' must block any associated production run from transitioning to 'active' until resolved.")
+    (:meaning "invariant"))
+
+  (class :chem-plant-scheduling-coordination/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:chem-plant-scheduling-coordination/DomainGovernedArtifact])
+    (:primary-key :chem-plant-scheduling-coordination/entryId)
+    (:required [:chem-plant-scheduling-coordination/entryId :chem-plant-scheduling-coordination/actionType :chem-plant-scheduling-coordination/actorId :chem-plant-scheduling-coordination/targetEntityId :chem-plant-scheduling-coordination/occurredAt :chem-plant-scheduling-coordination/isVerified :chem-plant-scheduling-coordination/policyId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit record capturing a state transition or action in the coordination system."))
+
+  (relation :chem-plant-scheduling-coordination/runHasSafetyConcern
+    (:from :chem-plant-scheduling-coordination/ProductionRun)
+    (:to :chem-plant-scheduling-coordination/SafetyConcern)
+    (:foreign-key :chem-plant-scheduling-coordination/runId))
+
+  (relation :chem-plant-scheduling-coordination/shiftCoversRun
+    (:from :chem-plant-scheduling-coordination/CrewShift)
+    (:to :chem-plant-scheduling-coordination/ProductionRun)
+    (:foreign-key :chem-plant-scheduling-coordination/shiftId))
+
+  (relation :chem-plant-scheduling-coordination/runRequiresSupply
+    (:from :chem-plant-scheduling-coordination/ProductionRun)
+    (:to :chem-plant-scheduling-coordination/SupplyOrder)
+    (:foreign-key :chem-plant-scheduling-coordination/runId))
+
+  (relation :chem-plant-scheduling-coordination/policyGovernsAction
+    (:from :chem-plant-scheduling-coordination/GovernorPolicy)
+    (:to :chem-plant-scheduling-coordination/AuditLedgerEntry)
+    (:foreign-key :chem-plant-scheduling-coordination/policyId))
+
+  (relation :chem-plant-scheduling-coordination/shiftAssignedToRun
+    (:from :chem-plant-scheduling-coordination/CrewShift)
+    (:to :chem-plant-scheduling-coordination/ProductionRun)
+    (:foreign-key :chem-plant-scheduling-coordination/shiftId))
+
+  (action :chem-plant-scheduling-coordination/log-production-run
+    (:target :chem-plant-scheduling-coordination/ProductionRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a production run record with batch details and quantity tracking."))
+
+  (action :chem-plant-scheduling-coordination/assign-crew-shift
+    (:target :chem-plant-scheduling-coordination/CrewShift)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or modify a crew shift assignment linking operators to a plant area or run."))
+
+  (action :chem-plant-scheduling-coordination/flag-safety-concern
+    (:target :chem-plant-scheduling-coordination/SafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raise a new safety concern or hazard observation against a production run."))
+
+  (action :chem-plant-scheduling-coordination/submit-supply-order
+    (:target :chem-plant-scheduling-coordination/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or submit an administrative or equipment supply order for plant operations."))
+
+  (action :chem-plant-scheduling-coordination/evaluate-governor-policy
+    (:target :chem-plant-scheduling-coordination/GovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run a policy evaluation pass to check whether pending actions comply with governance rules."))
+
+  (action :chem-plant-scheduling-coordination/append-audit-entry
+    (:target :chem-plant-scheduling-coordination/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record an immutable audit ledger entry for a state transition or governed action."))
+
+)
