@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionRun } from './ProductionRun.js';
+import type { Isco8131ConceptNode } from './Isco8131ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CrewShift {
+export namespace Isco8131CrosswalkEdge {
   export type PropertyKeys =
-    | 'assignedOperatorCount'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isStaffed'
-    | 'shiftDate'
-    | 'shiftId'
-    | 'shiftWindow'
-    | 'supervisorId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedRuns: ProductionRun.ObjectSet;
-    readonly coveredRuns: ProductionRun.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco8131ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedOperatorCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedOperatorCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,33 +82,33 @@ export namespace CrewShift {
     /**
      *   property status: active
      *
-     *   display name: 'IsStaffed'
+     *   display name: 'MappingRelation'
      */
-    readonly isStaffed: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shiftDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shiftId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftWindow'
+     *   display name: 'TargetConceptCode'
      */
-    readonly shiftWindow: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupervisorId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly supervisorId: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,35 +124,35 @@ export namespace CrewShift {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CrewShift, CrewShift.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8131CrosswalkEdge, Isco8131CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CrewShift.Props = keyof CrewShift.Props,
-  > = $Osdk.Instance<CrewShift, OPTIONS, K>;
+    K extends keyof Isco8131CrosswalkEdge.Props = keyof Isco8131CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco8131CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CrewShift.Props = keyof CrewShift.Props,
+    K extends keyof Isco8131CrosswalkEdge.Props = keyof Isco8131CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CrewShift extends $ObjectTypeDefinition {
+export interface Isco8131CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CrewShift';
-  primaryKeyApiName: 'shiftId';
+  apiName: 'Isco8131CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CrewShift.ObjectSet;
-    props: CrewShift.Props;
-    linksType: CrewShift.Links;
-    strictProps: CrewShift.StrictProps;
-    requiredProps: 'shiftId';
-    apiName: 'CrewShift';
-    description: 'A scheduled shift assignment linking operators to a production run or plant area.';
-    displayName: 'Crew Shift';
+    objectSet: Isco8131CrosswalkEdge.ObjectSet;
+    props: Isco8131CrosswalkEdge.Props;
+    linksType: Isco8131CrosswalkEdge.Links;
+    strictProps: Isco8131CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco8131CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-8131 concepts to external registries.';
+    displayName: 'ISCO-8131 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -147,31 +160,42 @@ export interface CrewShift extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedRuns: $ObjectMetadata.Link<ProductionRun, true>;
-      coveredRuns: $ObjectMetadata.Link<ProductionRun, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco8131ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'shiftId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedOperatorCount'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedOperatorCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,33 +217,33 @@ export interface CrewShift extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsStaffed'
+       *   display name: 'MappingRelation'
        */
-      isStaffed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftDate'
+       *   display name: 'OntologyVerificationState'
        */
-      shiftDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftId'
+       *   display name: 'RepositoryAnchorId'
        */
-      shiftId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftWindow'
+       *   display name: 'TargetConceptCode'
        */
-      shiftWindow: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupervisorId'
+       *   display name: 'TargetSchemeCode'
        */
-      supervisorId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,21 +257,21 @@ export interface CrewShift extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CrewShift';
+    rid: 'ri.Isco8131CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'shiftId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CrewShift = {
+export const Isco8131CrosswalkEdge = {
   type: 'object',
-  apiName: 'CrewShift',
+  apiName: 'Isco8131CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'shiftId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CrewShift',
+    rid: 'ri.Isco8131CrosswalkEdge',
   },
-} satisfies CrewShift & { internalDoNotUseMetadata: { rid: string } } as CrewShift;
+} satisfies Isco8131CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco8131CrosswalkEdge;
