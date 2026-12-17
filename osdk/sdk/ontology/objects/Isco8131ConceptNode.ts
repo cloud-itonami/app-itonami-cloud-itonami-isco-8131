@@ -1,9 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SafetyConcern } from './SafetyConcern.js';
-import type { CrewShift } from './CrewShift.js';
-import type { SupplyOrder } from './SupplyOrder.js';
+import type { Isco8131SchemeEntry } from './Isco8131SchemeEntry.js';
+import type { Isco8131CrosswalkEdge } from './Isco8131CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,43 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProductionRun {
+export namespace Isco8131ConceptNode {
   export type PropertyKeys =
-    | 'actualQuantityKg'
-    | 'batchCode'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'plannedQuantityKg'
-    | 'productSku'
-    | 'runId'
-    | 'shiftId'
-    | 'startedAt'
-    | 'status'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly safetyConcerns: SafetyConcern.ObjectSet;
-    readonly shift: $SingleLinkAccessor<CrewShift>;
-    readonly shiftRef5: $SingleLinkAccessor<CrewShift>;
-    readonly supplyOrders: SupplyOrder.ObjectSet;
+    readonly crosswalkEdges: Isco8131CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco8131SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActualQuantityKg'
+     *   display name: 'CanonicalLabel'
      */
-    readonly actualQuantityKg: $PropType['double'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,39 +91,33 @@ export namespace ProductionRun {
     /**
      *   property status: active
      *
-     *   display name: 'PlannedQuantityKg'
+     *   display name: 'HierarchyDepth'
      */
-    readonly plannedQuantityKg: $PropType['double'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductSku'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly productSku: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly runId: $PropType['string'];
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shiftId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'SchemeEntryId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -129,35 +133,35 @@ export namespace ProductionRun {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProductionRun, ProductionRun.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8131ConceptNode, Isco8131ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionRun.Props = keyof ProductionRun.Props,
-  > = $Osdk.Instance<ProductionRun, OPTIONS, K>;
+    K extends keyof Isco8131ConceptNode.Props = keyof Isco8131ConceptNode.Props,
+  > = $Osdk.Instance<Isco8131ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionRun.Props = keyof ProductionRun.Props,
+    K extends keyof Isco8131ConceptNode.Props = keyof Isco8131ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProductionRun extends $ObjectTypeDefinition {
+export interface Isco8131ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProductionRun';
-  primaryKeyApiName: 'runId';
+  apiName: 'Isco8131ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProductionRun.ObjectSet;
-    props: ProductionRun.Props;
-    linksType: ProductionRun.Links;
-    strictProps: ProductionRun.StrictProps;
-    requiredProps: 'runId';
-    apiName: 'ProductionRun';
-    description: 'A single chemical manufacturing batch or production run tracked through its lifecycle.';
-    displayName: 'Production Run';
+    objectSet: Isco8131ConceptNode.ObjectSet;
+    props: Isco8131ConceptNode.Props;
+    linksType: Isco8131ConceptNode.Links;
+    strictProps: Isco8131ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isco8131ConceptNode';
+    description: 'Deterministic classification node implementing oac.ShokugyoGyoseiBunrui.';
+    displayName: 'ISCO-8131 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -165,33 +169,43 @@ export interface ProductionRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      safetyConcerns: $ObjectMetadata.Link<SafetyConcern, true>;
-      shift: $ObjectMetadata.Link<CrewShift, false>;
-      shiftRef5: $ObjectMetadata.Link<CrewShift, false>;
-      supplyOrders: $ObjectMetadata.Link<SupplyOrder, true>;
+      crosswalkEdges: $ObjectMetadata.Link<Isco8131CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco8131SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'runId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActualQuantityKg'
+       *   display name: 'CanonicalLabel'
        */
-      actualQuantityKg: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchCode'
+       *   display name: 'CanonicalTargetId'
        */
-      batchCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,39 +233,33 @@ export interface ProductionRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PlannedQuantityKg'
+       *   display name: 'HierarchyDepth'
        */
-      plannedQuantityKg: $PropertyDef<'double', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductSku'
+       *   display name: 'OntologyVerificationState'
        */
-      productSku: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'ParentConceptCode'
        */
-      runId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftId'
+       *   display name: 'RepositoryAnchorId'
        */
-      shiftId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'SchemeEntryId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -265,21 +273,21 @@ export interface ProductionRun extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ProductionRun';
+    rid: 'ri.Isco8131ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'runId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProductionRun = {
+export const Isco8131ConceptNode = {
   type: 'object',
-  apiName: 'ProductionRun',
+  apiName: 'Isco8131ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'runId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProductionRun',
+    rid: 'ri.Isco8131ConceptNode',
   },
-} satisfies ProductionRun & { internalDoNotUseMetadata: { rid: string } } as ProductionRun;
+} satisfies Isco8131ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isco8131ConceptNode;
